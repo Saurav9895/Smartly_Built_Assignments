@@ -1,0 +1,43 @@
+<div class="movie-grid">
+  <mat-card
+    class="movie-card"
+    *ngFor="let movie of filteredMovies"
+    (click)="openMovieDialog(movie)"
+    style="cursor: pointer"
+  >
+    <div class="card-content">
+      <img
+        mat-card-image
+        [src]="movie.Poster"
+        alt="{{ movie.Title }}"
+        class="movie-poster"
+      />
+      <mat-card-title class="movie-title">{{ movie.Title }}</mat-card-title>
+      <div class="rating">
+        <ng-container
+          *ngIf="movie.imdbRating && movie.imdbRating !== 'N/A'; else noRating"
+        >
+          <span class="imdb-rating">
+            <ng-container *ngFor="let star of [0, 1, 2, 3, 4]; let i = index">
+              <mat-icon color="warn" *ngIf="i < getStarCount(movie)"
+                >star</mat-icon
+              >
+              <mat-icon *ngIf="i >= getStarCount(movie)">star_border</mat-icon>
+            </ng-container>
+          </span>
+        </ng-container>
+        <ng-template #noRating>
+          <span class="imdb-rating">No rating</span>
+        </ng-template>
+      </div>
+      <mat-card-content class="movie-details">
+        <div class="movie-detail"><b>Year:</b> {{ movie.Year }}</div>
+
+        <div class="movie-detail"><b>Genre:</b> {{ movie.Genre }}</div>
+        <div class="movie-detail"><b>Director:</b> {{ movie.Director }}</div>
+        <div class="movie-detail"><b>Actors:</b> {{ movie.Actors }}</div>
+        <div class="movie-detail plot"><b>Plot:</b> {{ movie.Plot }}</div>
+      </mat-card-content>
+    </div>
+  </mat-card>
+</div>
