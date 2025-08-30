@@ -1,0 +1,84 @@
+// Global styles
+@use "variables" as *;
+
+// ng-cloak directive
+[ng\:cloak],
+[ng-cloak],
+[data-ng-cloak],
+[x-ng-cloak],
+.ng-cloak,
+.x-ng-cloak {
+  display: none !important;
+}
+
+// Body styles
+body {
+  padding: $spacing-lg;
+  background-color: $background-primary;
+  font-family: $font-family;
+}
+
+// Typography
+h1 {
+  border-bottom: 1px solid $text-light;
+  margin-top: 0;
+  color: $text-primary;
+}
+
+h2,
+h3 {
+  color: $text-primary;
+  margin-bottom: $spacing-sm;
+}
+
+// Layout improvements
+.container-fluid {
+  padding: $spacing-md;
+}
+
+// Material Design improvements
+md-card {
+  margin-bottom: $spacing-md;
+}
+
+md-input-container {
+  margin-bottom: $spacing-md;
+}
+
+.md-card-header {
+  background-color: $background-card;
+}
+
+.md-title {
+  color: $text-primary;
+  font-weight: 500;
+}
+
+md-card-content {
+  p {
+    margin: $spacing-sm 0;
+    line-height: 1.5;
+    color: $text-secondary;
+
+    strong {
+      color: $text-primary;
+    }
+  }
+
+  h3 {
+    margin: $spacing-sm 0;
+    color: $text-primary;
+  }
+}
+
+// Loading states
+.loading-container {
+  text-align: center;
+  padding: $spacing-xl;
+}
+
+.loading-text {
+  margin-left: $spacing-md;
+  color: $text-secondary;
+  font-size: $font-size-large;
+}

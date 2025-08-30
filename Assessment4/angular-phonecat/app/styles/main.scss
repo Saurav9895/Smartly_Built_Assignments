@@ -1,0 +1,7 @@
+// Main SASS file - imports all component styles
+@use "variables" as *;
+@use "global";
+@use "components/app";
+@use "components/phone-list";
+@use "components/phone-detail";
+@use "components/core";

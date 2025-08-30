@@ -1,0 +1,32 @@
+// Core Module Styles
+@use "../variables" as *;
+
+// Checkmark filter styles
+.checkmark {
+  color: $success-color;
+  font-weight: bold;
+
+  &.false {
+    color: $error-color;
+  }
+}
+
+// Core module specific styles
+.core-module {
+  // Add any core module specific styles here
+}
+
+// Phone service related styles (if any)
+.phone-service {
+  // Add any phone service related styles here
+}
+
+// Movie service related styles
+.movie-service {
+  // Add any movie service related styles here
+}
+
+// Core utilities
+.core-utility {
+  // Add any core utility styles here
+}

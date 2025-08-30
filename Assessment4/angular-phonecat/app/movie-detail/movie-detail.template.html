@@ -1,0 +1,143 @@
+<!-- Loading state -->
+<div
+  layout="row"
+  layout-align="center center"
+  ng-if="$ctrl.loading"
+  style="padding: 40px"
+>
+  <md-progress-circular
+    md-mode="indeterminate"
+    md-diameter="50"
+  ></md-progress-circular>
+  <span style="margin-left: 16px">Loading movie details...</span>
+</div>
+
+<!-- Error state -->
+<div
+  layout="row"
+  layout-align="center center"
+  ng-if="$ctrl.error"
+  style="padding: 40px"
+>
+  <md-card>
+    <md-card-content>
+      <h2>Error</h2>
+      <p>{{$ctrl.error}}</p>
+      <md-button href="#!/phones" class="md-primary">
+        <md-icon>arrow_back</md-icon>
+        Back to List
+      </md-button>
+    </md-card-content>
+  </md-card>
+</div>
+
+<!-- Movie details -->
+<div
+  ng-if="!$ctrl.loading && !$ctrl.error && $ctrl.movie"
+  class="movie-detail-container"
+>
+  <div layout="row" layout-padding>
+    <div flex="60">
+      <md-card>
+        <md-card-content>
+          <div class="movie-detail-image">
+            <img
+              ng-src="{{$ctrl.movie.imageUrl}}"
+              class="movie-poster"
+              alt="{{$ctrl.movie.name}}"
+            />
+          </div>
+        </md-card-content>
+      </md-card>
+    </div>
+
+    <div flex="40">
+      <md-card>
+        <md-card-content>
+          <h1>{{$ctrl.movie.name}}</h1>
+          <p class="movie-year">{{$ctrl.movie.year}}</p>
+          <p class="movie-rating">
+            <md-icon>star</md-icon>
+            {{$ctrl.movie.rating}}/10
+          </p>
+          <p class="movie-genre">{{$ctrl.movie.genre}}</p>
+          <p class="movie-description">{{$ctrl.movie.description}}</p>
+
+          <md-button href="#!/phones" class="md-primary">
+            <md-icon>arrow_back</md-icon>
+            Back to List
+          </md-button>
+        </md-card-content>
+      </md-card>
+    </div>
+  </div>
+
+  <md-card layout-padding>
+    <md-card-content>
+      <h3>Movie Information</h3>
+      <div layout="row" layout-wrap>
+        <div flex="50" flex-sm="100">
+          <md-card>
+            <md-card-header>
+              <md-card-header-text>
+                <span class="md-title">Cast & Crew</span>
+              </md-card-header-text>
+            </md-card-header>
+            <md-card-content>
+              <p><strong>Director:</strong> {{$ctrl.movie.director}}</p>
+              <p><strong>Actors:</strong> {{$ctrl.movie.actors}}</p>
+            </md-card-content>
+          </md-card>
+        </div>
+
+        <div flex="50" flex-sm="100">
+          <md-card>
+            <md-card-header>
+              <md-card-header-text>
+                <span class="md-title">Technical Details</span>
+              </md-card-header-text>
+            </md-card-header>
+            <md-card-content>
+              <p><strong>Runtime:</strong> {{$ctrl.movie.runtime}}</p>
+              <p><strong>Language:</strong> {{$ctrl.movie.language}}</p>
+              <p><strong>Country:</strong> {{$ctrl.movie.country}}</p>
+            </md-card-content>
+          </md-card>
+        </div>
+      </div>
+    </md-card-content>
+  </md-card>
+
+  <div layout="row" layout-wrap layout-padding>
+    <div flex="50" flex-sm="100">
+      <md-card>
+        <md-card-header>
+          <md-card-header-text>
+            <span class="md-title">Awards & Recognition</span>
+          </md-card-header-text>
+        </md-card-header>
+        <md-card-content>
+          <p ng-if="$ctrl.movie.awards && $ctrl.movie.awards !== 'N/A'">
+            <strong>Awards:</strong> {{$ctrl.movie.awards}}
+          </p>
+          <p ng-if="!$ctrl.movie.awards || $ctrl.movie.awards === 'N/A'">
+            <em>No awards information available</em>
+          </p>
+        </md-card-content>
+      </md-card>
+    </div>
+
+    <div flex="50" flex-sm="100">
+      <md-card>
+        <md-card-header>
+          <md-card-header-text>
+            <span class="md-title">Plot Summary</span>
+          </md-card-header-text>
+        </md-card-header>
+        <md-card-content>
+          <p class="movie-plot-full">{{$ctrl.movie.description}}</p>
+        </md-card-content>
+      </md-card>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,183 @@
+// Phone List Component Styles
+@use "../variables" as *;
+
+// Legacy phone list styles (keeping for compatibility)
+.phones {
+  list-style: none;
+  padding: 0;
+
+  li {
+    background-color: $background-secondary;
+    border-radius: $border-radius;
+    box-shadow: $shadow-light;
+    margin-bottom: $spacing-md;
+    padding: $spacing-md;
+    transition: box-shadow $transition-normal;
+
+    &:hover {
+      box-shadow: $shadow-medium;
+    }
+
+    // Legacy specific styles
+    clear: both;
+    height: 115px;
+    padding-top: 15px;
+  }
+}
+
+.thumb {
+  float: left;
+  height: 100px;
+  margin: -0.5em 1em 1.5em 0;
+  padding-bottom: 1em;
+  width: 100px;
+}
+
+// Material Design Movie Cards
+.movie-card {
+  margin-bottom: $spacing-md;
+  transition: transform $transition-fast, box-shadow $transition-fast;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: $shadow-heavy;
+  }
+}
+
+.movie-image {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+}
+
+.movie-year {
+  color: $text-secondary;
+  font-size: $font-size-base;
+  margin: $spacing-xs 0;
+}
+
+.movie-rating {
+  color: $accent-color;
+  font-size: $font-size-base;
+  margin: $spacing-xs 0;
+  display: flex;
+  align-items: center;
+
+  md-icon {
+    font-size: $font-size-large;
+    margin-right: $spacing-xs;
+  }
+}
+
+.movie-genre {
+  color: $primary-color;
+  font-size: $font-size-small;
+  margin: $spacing-xs 0;
+  font-weight: 500;
+}
+
+.movie-plot {
+  color: $text-secondary;
+  font-size: 13px;
+  margin: $spacing-sm 0;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+// Search and sort sidebar
+.search-sort-sidebar {
+  md-card {
+    background-color: $background-secondary;
+
+    h3 {
+      color: $text-primary;
+      margin-bottom: $spacing-md;
+    }
+  }
+}
+
+// Movie grid layout
+.movie-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  // gap: $spacing-md;
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+// Genre sidebar styles
+.genre-sidebar {
+  background-color: $background-secondary;
+  border-right: 1px solid #e5e7eb;
+
+  md-toolbar {
+    background-color: $primary-color;
+
+    h2 {
+      color: white;
+      margin: 0;
+    }
+  }
+
+  md-list {
+    padding: 0;
+
+    md-list-item {
+      cursor: pointer;
+      transition: background-color $transition-fast;
+
+      &:hover {
+        background-color: rgba($primary-color, 0.1);
+      }
+
+      &.md-active {
+        background-color: rgba($primary-color, 0.2);
+        border-right: 3px solid $primary-color;
+
+        p {
+          color: $primary-color;
+          font-weight: 600;
+        }
+      }
+
+      p {
+        color: $text-primary;
+        margin: 0;
+        font-weight: 500;
+      }
+    }
+  }
+}
+
+// Search card styles
+.search-card {
+  background-color: $background-secondary;
+  box-shadow: $shadow-light;
+
+  .search-input {
+    font-size: $font-size-large;
+    color: $text-primary;
+
+    &::placeholder {
+      color: $text-light;
+    }
+  }
+
+  .search-icon {
+    color: $primary-color;
+  }
+}
+
+// Content header styles
+.content-header {
+  h2 {
+    color: $text-primary;
+    margin: $spacing-md 0;
+    font-weight: 500;
+  }
+}

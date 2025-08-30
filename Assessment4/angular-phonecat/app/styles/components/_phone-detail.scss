@@ -1,0 +1,212 @@
+// Phone Detail Component Styles
+@use "../variables" as *;
+
+// Movie Detail Page
+.movie-detail-container {
+  padding: $spacing-md;
+
+  md-card {
+    margin-bottom: $spacing-md;
+  }
+
+  h1 {
+    color: $text-primary;
+    margin-bottom: $spacing-sm;
+  }
+
+  .movie-year {
+    color: $text-secondary;
+    font-size: $font-size-xl;
+    margin-bottom: $spacing-sm;
+  }
+
+  .movie-rating {
+    color: $accent-color;
+    font-size: $font-size-large;
+    margin-bottom: $spacing-sm;
+    display: flex;
+    align-items: center;
+  }
+
+  .movie-genre {
+    color: $primary-color;
+    font-size: $font-size-base;
+    margin-bottom: $spacing-md;
+    font-weight: 500;
+  }
+}
+
+.movie-detail-image {
+  text-align: center;
+}
+
+.movie-poster {
+  max-width: 100%;
+  height: auto;
+  border-radius: $border-radius-large;
+  box-shadow: $shadow-heavy;
+}
+
+.movie-plot-full {
+  line-height: 1.6;
+  color: $text-primary;
+  font-size: $font-size-base;
+}
+
+.movie-description {
+  line-height: 1.5;
+  color: $text-secondary;
+  margin: $spacing-md 0;
+}
+
+// Loading and error states
+.loading-state,
+.error-state {
+  text-align: center;
+  padding: $spacing-xl;
+}
+
+.error-state {
+  md-card {
+    max-width: 500px;
+    margin: 0 auto;
+  }
+}
+
+// Movie information cards
+.movie-info-section {
+  margin-bottom: $spacing-lg;
+
+  .md-title {
+    color: $text-primary;
+    font-weight: 500;
+    margin-bottom: $spacing-sm;
+  }
+}
+
+// Cast & Crew section
+.cast-crew-card {
+  md-card-content {
+    p {
+      margin: $spacing-xs 0;
+
+      strong {
+        color: $text-primary;
+        font-weight: 600;
+      }
+    }
+  }
+}
+
+// Technical details section
+.technical-details-card {
+  md-card-content {
+    p {
+      margin: $spacing-xs 0;
+
+      strong {
+        color: $text-primary;
+        font-weight: 600;
+      }
+    }
+  }
+}
+
+// Awards section
+.awards-section {
+  md-card-content {
+    p {
+      margin: $spacing-sm 0;
+
+      strong {
+        color: $text-primary;
+        font-weight: 600;
+      }
+
+      em {
+        color: $text-light;
+        font-style: italic;
+      }
+    }
+  }
+}
+
+// Plot summary section
+.plot-summary-section {
+  md-card-content {
+    .movie-plot-full {
+      line-height: 1.6;
+      color: $text-primary;
+      font-size: $font-size-base;
+      text-align: justify;
+    }
+  }
+}
+
+// Legacy phone detail styles (keeping for compatibility)
+.phone {
+  background-color: $background-secondary;
+  border-radius: $border-radius;
+  box-shadow: $shadow-light;
+  display: none;
+  float: left;
+  height: 400px;
+  margin-bottom: 2em;
+  margin-right: 3em;
+  padding: 2em;
+  width: 400px;
+
+  &:first-child {
+    display: block;
+  }
+}
+
+.phone-images {
+  background-color: $background-secondary;
+  float: left;
+  height: 450px;
+  overflow: hidden;
+  position: relative;
+  width: 450px;
+}
+
+.phone-thumbs {
+  list-style: none;
+  margin: 0;
+
+  img {
+    height: 100px;
+    padding: 1em;
+    width: 100px;
+  }
+
+  li {
+    background-color: $background-secondary;
+    border: 1px solid $text-primary;
+    cursor: pointer;
+    display: inline-block;
+    margin: 1em;
+  }
+}
+
+.specs {
+  clear: both;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  dt {
+    font-weight: bold;
+  }
+
+  > li {
+    display: inline-block;
+    vertical-align: top;
+    width: 200px;
+
+    > span {
+      font-size: 1.2em;
+      font-weight: bold;
+    }
+  }
+}

@@ -1,0 +1,98 @@
+// App Component Styles
+@use "../variables" as *;
+
+// Main app container
+.view-container {
+  min-height: 100vh;
+}
+
+.view-frame {
+  padding: $spacing-md;
+}
+
+// App-wide Material Design improvements
+.md-button {
+  &.md-primary {
+    background-color: $primary-color;
+    color: white;
+
+    &:hover {
+      background-color: darken($primary-color, 10%);
+    }
+  }
+}
+
+// Common card styles
+md-card {
+  border-radius: $border-radius;
+  overflow: hidden;
+
+  &.hoverable {
+    transition: transform $transition-fast, box-shadow $transition-fast;
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: $shadow-heavy;
+    }
+  }
+}
+
+// Common form styles
+md-input-container {
+  .md-input {
+    border-bottom: 1px solid $text-light;
+
+    &:focus {
+      border-bottom-color: $primary-color;
+    }
+  }
+
+  label {
+    color: $text-secondary;
+
+    &.md-focused {
+      color: $primary-color;
+    }
+  }
+}
+
+// Common icon styles
+md-icon {
+  &.md-primary {
+    color: $primary-color;
+  }
+
+  &.md-accent {
+    color: $accent-color;
+  }
+}
+
+// Common layout utilities
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.margin-bottom {
+  margin-bottom: $spacing-md;
+}
+
+.padding {
+  padding: $spacing-md;
+}
+
+// Responsive utilities
+@media (max-width: 768px) {
+  .container-fluid {
+    padding: $spacing-sm;
+  }
+
+  md-card {
+    margin-bottom: $spacing-sm;
+  }
+}

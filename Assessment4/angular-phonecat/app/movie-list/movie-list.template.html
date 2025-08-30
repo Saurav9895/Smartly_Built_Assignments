@@ -1,0 +1,736 @@
+<style>
+  body,
+  html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  .filled-star {
+    color: #ff0000 !important;
+  }
+  .empty-star {
+    color: #e0e0e0 !important;
+  }
+  .star-icon {
+    transition: color 0.2s ease;
+  }
+
+  .md-toolbar {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .md-toolbar-tools {
+    margin: 0 !important;
+    padding: 0 16px !important;
+  }
+</style>
+
+<div
+  layout="row"
+  style="
+    height: 100vh;
+    margin: 0;
+    padding: 0;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+  "
+>
+  <div
+    layout="column"
+    style="
+      width: 250px;
+      height: 100vh;
+      background-color: white;
+      border-right: 1px solid #e5e7eb;
+    "
+  >
+    <md-toolbar class="md-primary" style="min-height: 64px">
+      <div class="md-toolbar-tools">
+        <h2 class="md-flex" style="color: rgb(255, 255, 255)">Genres</h2>
+      </div>
+    </md-toolbar>
+
+    <md-content layout-padding style="flex: 1; overflow-y: auto">
+      <md-list>
+        <md-list-item
+          ng-repeat="genre in $ctrl.genres"
+          ng-click="$ctrl.selectGenre(genre.id)"
+          ng-class="{'md-active': $ctrl.selectedGenre === genre.id}"
+        >
+          <p>{{genre.name}}</p>
+        </md-list-item>
+      </md-list>
+    </md-content>
+  </div>
+
+  <!-- Right Content Column -->
+  <div layout="column" flex style="height: 100vh; background-color: #f5f5f5">
+    <!-- Content Header -->
+    <md-toolbar class="md-primary" style="min-height: 64px">
+      <div class="md-toolbar-tools">
+        <h2 class="md-flex" style="color: rgb(255, 255, 255)">
+          Movie Database
+        </h2>
+      </div>
+    </md-toolbar>
+
+    <!-- Content Area -->
+    <md-content
+      layout-padding
+      style="flex: 1; overflow-y: auto"
+      infinite-scroll="$ctrl.loadMoreMovies()"
+      infinite-scroll-distance="100"
+    >
+      <!-- Search Bar -->
+      <div
+        layout="row"
+        layout-align="center center"
+        style="margin-bottom: 30px"
+      >
+        <md-card class="search-card" style="width: 100%">
+          <md-card-content style="padding: 20px">
+            <div layout="row" layout-align="center center">
+              <md-icon
+                class="search-icon"
+                style="margin-right: 15px; color: #1e3a8a; font-size: 24px"
+              >
+                search
+              </md-icon>
+              <md-input-container md-no-float style="flex: 1; margin: 0">
+                <input
+                  ng-model="$ctrl.searchQuery"
+                  placeholder="Search for movies..."
+                  type="text"
+                  class="search-input"
+                />
+              </md-input-container>
+              <md-button
+                ng-if="$ctrl.searchQuery"
+                ng-click="$ctrl.searchQuery = ''; $ctrl.searchMovies()"
+                class="md-icon-button"
+                style="margin-left: 10px"
+              >
+                <md-icon>clear</md-icon>
+              </md-button>
+            </div>
+          </md-card-content>
+        </md-card>
+      </div>
+
+      <!-- Sort Options -->
+      <!-- <div layout="row" layout-align="start center" style="margin-bottom: 20px">
+        <span style="margin-right: 10px; font-weight: 500">Sort by:</span>
+        <md-button
+          ng-click="$ctrl.orderProp = 'year'; $ctrl.sortMovies()"
+          ng-class="{'md-raised': $ctrl.orderProp === 'year'}"
+          class="md-primary"
+        >
+          Year
+        </md-button>
+        <md-button
+          ng-click="$ctrl.orderProp = 'rating'; $ctrl.sortMovies()"
+          ng-class="{'md-raised': $ctrl.orderProp === 'rating'}"
+          class="md-primary"
+        >
+          Rating
+        </md-button>
+        <md-button
+          ng-click="$ctrl.orderProp = 'name'; $ctrl.sortMovies()"
+          ng-class="{'md-raised': $ctrl.orderProp === 'name'}"
+          class="md-primary"
+        >
+          Name
+        </md-button>
+      </div> -->
+
+      <!-- Content Display -->
+      <div layout="column">
+        <h2 class="md-headline">
+          {{$ctrl.selectedGenre === 'all' ? 'All Movies' : $ctrl.selectedGenre |
+          uppercase}}
+        </h2>
+
+        <!-- Initial Loading State -->
+        <div
+          ng-if="$ctrl.loading && !$ctrl.movies.length"
+          layout="row"
+          layout-align="center center"
+          style="min-height: 200px"
+        >
+          <md-progress-circular
+            md-mode="indeterminate"
+            md-diameter="50"
+          ></md-progress-circular>
+          <span style="margin-left: 16px">Loading movies...</span>
+        </div>
+
+        <!-- Error State -->
+        <div
+          ng-if="$ctrl.error && !$ctrl.loading && !$ctrl.movies.length"
+          layout="row"
+          layout-align="center center"
+          style="min-height: 200px"
+        >
+          <md-card>
+            <md-card-content>
+              <p class="md-body-1">{{$ctrl.error}}</p>
+            </md-card-content>
+          </md-card>
+        </div>
+
+        <!-- Movie Grid with Infinite Scroll -->
+        <div
+          class="movie-grid-container"
+          layout="column"
+          ng-if="$ctrl.movies.length"
+          style="position: relative"
+        >
+          <!-- Movie grid -->
+          <div layout="row" layout-wrap class="movie-grid">
+            <div
+              ng-repeat="movie in $ctrl.getFilteredMovies() track by movie.id"
+              class="movie-item"
+              style="padding: 16px"
+            >
+              <md-card
+                class="movie-card"
+                ng-click="$ctrl.showMovieDetails(movie)"
+                style="
+                  border-radius: 12px;
+                  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+                  transition: all 0.3s ease;
+                  overflow: hidden;
+                  cursor: pointer;
+                "
+              >
+                <!-- Movie Poster -->
+                <div class="movie-poster-container">
+                  <img
+                    ng-src="{{movie.imageUrl}}"
+                    class="movie-image"
+                    alt="{{movie.name}}"
+                    style="
+                      width: 100%;
+                      height: 350px;
+                      object-fit: cover;
+                      border-radius: 8px 8px 0 0;
+                    "
+                  />
+                </div>
+
+                <!-- Star Rating -->
+                <div
+                  class="movie-rating-container"
+                  style="padding: 16px 16px 8px 16px; text-align: center"
+                >
+                  <div class="star-rating">
+                    <md-icon
+                      ng-repeat="star in [1,2,3,4,5] track by $index"
+                      ng-class="{'filled-star': star <= (movie.rating / 2), 'empty-star': star > (movie.rating / 2)}"
+                      class="star-icon"
+                      style="font-size: 20px; margin: 0 2px"
+                    >
+                      {{ star <= (movie.rating / 2) ? 'star' : 'star_border' }}
+                    </md-icon>
+                  </div>
+
+                  <!-- <p
+                    class="rating-text"
+                    style="margin: 8px 0 0 0; color: #666; font-size: 14px"
+                  >
+                    {{movie.rating}}/10
+                  </p> -->
+                </div>
+
+                <!-- Movie Details -->
+                <md-card-content style="padding: 8px 16px 16px 16px">
+                  <h3
+                    class="movie-title"
+                    style="
+                      margin: 0 0 12px 0;
+                      font-size: 18px;
+                      font-weight: 600;
+                      color: #333;
+                      text-align: center;
+                    "
+                  >
+                    {{movie.name}}
+                  </h3>
+
+                  <div class="movie-details">
+                    <p
+                      class="movie-year"
+                      style="margin: 8px 0; color: #666; font-size: 14px"
+                    >
+                      <strong>Year:</strong> {{movie.year}}
+                    </p>
+
+                    <p
+                      class="movie-genre"
+                      style="margin: 8px 0; color: #666; font-size: 14px"
+                    >
+                      <strong>Genre:</strong> {{movie.genre}}
+                    </p>
+
+                    <p
+                      class="movie-director"
+                      style="margin: 8px 0; color: #666; font-size: 14px"
+                    >
+                      <strong>Director:</strong> {{movie.director}}
+                    </p>
+
+                    <p
+                      class="movie-actors"
+                      style="margin: 8px 0; color: #666; font-size: 14px"
+                    >
+                      <strong>Actors:</strong> {{movie.actors}}
+                    </p>
+
+                    <p
+                      class="movie-plot"
+                      style="
+                        margin: 12px 0 0 0;
+                        color: #555;
+                        font-size: 13px;
+                        line-height: 1.4;
+                        text-align: justify;
+                      "
+                    >
+                      <strong>Plot:</strong> {{movie.snippet}}
+                    </p>
+                  </div>
+                </md-card-content>
+              </md-card>
+            </div>
+          </div>
+
+          <!-- Load More Loading Indicator -->
+          <div
+            ng-if="$ctrl.isLoadingMore"
+            layout="row"
+            layout-align="center center"
+            style="padding: 20px; margin-top: 20px"
+          >
+            <md-progress-circular
+              md-mode="indeterminate"
+              md-diameter="40"
+            ></md-progress-circular>
+            <span style="margin-left: 16px">Loading more movies...</span>
+          </div>
+
+          <!-- Load More Button (Alternative to infinite scroll) -->
+          <div
+            ng-if="$ctrl.hasMoreMovies && !$ctrl.isLoadingMore"
+            layout="row"
+            layout-align="center center"
+            style="padding: 20px; margin-top: 20px"
+          >
+            <md-button
+              ng-click="$ctrl.loadMoreMovies()"
+              class="md-raised md-primary"
+              style="min-width: 200px"
+            >
+              Load More Movies
+            </md-button>
+          </div>
+
+          <!-- End of Results -->
+          <div
+            ng-if="!$ctrl.hasMoreMovies && $ctrl.movies.length > 0"
+            layout="row"
+            layout-align="center center"
+            style="padding: 20px; margin-top: 20px; color: #666"
+          >
+            <p class="md-body-1">No more movies to load</p>
+          </div>
+        </div>
+
+        <!-- No movies found for selected genre -->
+        <div
+          ng-if="$ctrl.movies.length && !$ctrl.getFilteredMovies().length"
+          layout="row"
+          layout-align="center center"
+          style="min-height: 200px"
+        >
+          <md-card>
+            <md-card-content>
+              <h3>No movies found</h3>
+              <p>
+                No movies found for the selected genre:
+                <strong>{{$ctrl.selectedGenre | uppercase}}</strong>
+              </p>
+              <md-button
+                ng-click="$ctrl.selectedGenre = 'all'"
+                class="md-primary"
+              >
+                Show All Movies
+              </md-button>
+            </md-card-content>
+          </md-card>
+        </div>
+      </div>
+    </md-content>
+  </div>
+</div>
+
+<!-- Edit Movie Modal -->
+<div
+  class="edit-movie-modal"
+  ng-if="$ctrl.showEditModal"
+  style="
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  "
+>
+  <div
+    class="edit-movie-content"
+    style="
+      background: white;
+      max-width: 500px;
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      max-height: 90vh;
+      overflow-y: auto;
+    "
+  >
+    <!-- Header -->
+    <div
+      style="
+        background: #1976d2;
+        color: white;
+        padding: 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      "
+    >
+      <h2 class="md-headline" style="margin: 0; color: white; font-size: 24px">
+        Edit Movie
+      </h2>
+      <md-button
+        ng-click="$ctrl.closeEditModal()"
+        class="md-icon-button"
+        style="color: white; margin: 0; min-width: 40px"
+      >
+        <md-icon>close</md-icon>
+      </md-button>
+    </div>
+
+    <!-- Form Content -->
+    <div style="padding: 24px">
+      <div layout="column" layout-gt-sm="row" style="margin-top: 20px">
+        <md-input-container flex style="margin-bottom: 16px">
+          <label style="color: #1976d2; font-weight: 500">Title</label>
+          <input
+            ng-model="$ctrl.editingMovie.name"
+            type="text"
+            required
+            style="
+              border: 1px solid #e0e0e0;
+              padding: 8px;
+              border-radius: 4px;
+              width: 100%;
+            "
+          />
+        </md-input-container>
+      </div>
+
+      <div layout="column" layout-gt-sm="row">
+        <md-input-container flex style="margin-bottom: 16px">
+          <label style="color: #1976d2; font-weight: 500">Year</label>
+          <input
+            ng-model="$ctrl.editingMovie.year"
+            type="number"
+            required
+            style="
+              border: 1px solid #e0e0e0;
+              padding: 8px;
+              border-radius: 4px;
+              width: 100%;
+            "
+          />
+        </md-input-container>
+
+        <md-input-container flex style="margin-bottom: 16px">
+          <label style="color: #1976d2; font-weight: 500">Rating</label>
+          <input
+            ng-model="$ctrl.editingMovie.rating"
+            type="number"
+            min="0"
+            max="10"
+            step="0.1"
+            required
+            style="
+              border: 1px solid #e0e0e0;
+              padding: 8px;
+              border-radius: 4px;
+              width: 100%;
+            "
+          />
+        </md-input-container>
+      </div>
+
+      <div layout="column" layout-gt-sm="row">
+        <md-input-container flex style="margin-bottom: 16px">
+          <label style="color: #1976d2; font-weight: 500">Genre</label>
+          <input
+            ng-model="$ctrl.editingMovie.genre"
+            type="text"
+            style="
+              border: 1px solid #e0e0e0;
+              padding: 8px;
+              border-radius: 4px;
+              width: 100%;
+            "
+          />
+        </md-input-container>
+
+        <md-input-container flex style="margin-bottom: 16px">
+          <label style="color: #1976d2; font-weight: 500">Director</label>
+          <input
+            ng-model="$ctrl.editingMovie.director"
+            type="text"
+            style="
+              border: 1px solid #e0e0e0;
+              padding: 8px;
+              border-radius: 4px;
+              width: 100%;
+            "
+          />
+        </md-input-container>
+      </div>
+
+      <div layout="column" style="margin-bottom: 16px">
+        <md-input-container>
+          <label style="color: #1976d2; font-weight: 500">Plot</label>
+          <textarea
+            ng-model="$ctrl.editingMovie.snippet"
+            rows="3"
+            style="
+              border: 1px solid #e0e0e0;
+              padding: 8px;
+              border-radius: 4px;
+              width: 100%;
+              resize: vertical;
+            "
+          ></textarea>
+        </md-input-container>
+      </div>
+
+      <div layout="column" style="margin-bottom: 16px">
+        <md-input-container>
+          <label style="color: #1976d2; font-weight: 500">Actors</label>
+          <input
+            ng-model="$ctrl.editingMovie.actors"
+            type="text"
+            style="
+              border: 1px solid #e0e0e0;
+              padding: 8px;
+              border-radius: 4px;
+              width: 100%;
+            "
+          />
+        </md-input-container>
+      </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div
+      style="
+        padding: 16px 24px 24px 24px;
+        display: flex;
+        justify-content: space-between;
+        background: #f9f9f9;
+        border-top: 1px solid #e0e0e0;
+      "
+    >
+      <md-button
+        ng-click="$ctrl.cancelEdit()"
+        class="md-secondary"
+        style="min-width: 100px"
+      >
+        Cancel
+      </md-button>
+      <md-button
+        ng-click="$ctrl.resetEdit()"
+        class="md-secondary"
+        style="min-width: 100px"
+      >
+        Reset
+      </md-button>
+      <md-button
+        ng-click="$ctrl.saveEditedMovie()"
+        class="md-primary md-raised"
+        style="min-width: 120px"
+      >
+        Save Changes
+      </md-button>
+    </div>
+  </div>
+</div>
+
+<!-- Movie Detail Modal -->
+<div
+  class="movie-detail-modal"
+  ng-if="$ctrl.showDetailModal"
+  style="
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  "
+>
+  <div
+    class="movie-detail-content"
+    style="
+      background: white;
+      max-width: 600px;
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      max-height: 90vh;
+      overflow-y: auto;
+    "
+  >
+    <!-- Blue Header -->
+    <div
+      style="
+        background: #1976d2;
+        color: white;
+        padding: 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      "
+    >
+      <h2 class="md-headline" style="margin: 0; color: white; font-size: 24px">
+        {{$ctrl.selectedMovie.name}}
+      </h2>
+      <md-button
+        ng-click="$ctrl.closeMovieDetails()"
+        class="md-icon-button"
+        style="color: white; margin: 0; min-width: 40px"
+      >
+        <md-icon>close</md-icon>
+      </md-button>
+    </div>
+
+    <!-- Movie Banner/Poster -->
+    <div style="width: 100%; height: 200px; overflow: hidden">
+      <img
+        ng-src="{{$ctrl.selectedMovie.imageUrl}}"
+        alt="{{$ctrl.selectedMovie.name}}"
+        style="width: 100%; height: 100%; object-fit: cover"
+      />
+    </div>
+
+    <!-- Star Rating -->
+    <div style="padding: 20px; text-align: center; background: #fafafa">
+      <div class="star-rating">
+        <md-icon
+          ng-repeat="star in [1,2,3,4,5] track by $index"
+          ng-class="{'filled-star': star <= ($ctrl.selectedMovie.rating / 2), 'empty-star': star > ($ctrl.selectedMovie.rating / 2)}"
+          style="font-size: 28px; margin: 0 4px"
+        >
+          {{star <= ($ctrl.selectedMovie.rating / 2) ? 'star' : 'star_border'}}
+        </md-icon>
+      </div>
+
+      <!-- <p style="margin: 8px 0 0 0; color: #666; font-size: 16px">
+        {{$ctrl.selectedMovie.rating}}/10
+      </p> -->
+    </div>
+
+    <!-- Movie Details -->
+    <div style="padding: 24px">
+      <div class="movie-details">
+        <p style="margin: 12px 0; color: #333; font-size: 16px">
+          <strong style="color: #1976d2">Year:</strong>
+          {{$ctrl.selectedMovie.year}}
+        </p>
+
+        <p style="margin: 12px 0; color: #333; font-size: 16px">
+          <strong style="color: #1976d2">Genre:</strong>
+          {{$ctrl.selectedMovie.genre}}
+        </p>
+
+        <p style="margin: 12px 0; color: #333; font-size: 16px">
+          <strong style="color: #1976d2">Director:</strong>
+          {{$ctrl.selectedMovie.director}}
+        </p>
+
+        <p style="margin: 12px 0; color: #333; font-size: 16px">
+          <strong style="color: #333">
+            <strong style="color: #1976d2">Actors:</strong>
+          </strong>
+          {{$ctrl.selectedMovie.actors}}
+        </p>
+
+        <p
+          style="
+            margin: 20px 0 0 0;
+            color: #555;
+            font-size: 15px;
+            line-height: 1.6;
+            text-align: justify;
+          "
+        >
+          <strong style="color: #1976d2">Plot:</strong>
+          {{$ctrl.selectedMovie.snippet}}
+        </p>
+      </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div
+      style="
+        padding: 16px 24px 24px 24px;
+        display: flex;
+        justify-content: space-between;
+        background: #f9f9f9;
+        border-top: 1px solid #e0e0e0;
+      "
+    >
+      <md-button
+        ng-click="$ctrl.editMovie($ctrl.selectedMovie)"
+        class="md-raised md-accent"
+        style="min-width: 120px"
+      >
+        <md-icon>edit</md-icon>
+        Edit
+      </md-button>
+      <md-button
+        ng-click="$ctrl.closeMovieDetails()"
+        class="md-primary md-raised"
+        style="min-width: 120px"
+      >
+        Close
+      </md-button>
+    </div>
+  </div>
+</div>
