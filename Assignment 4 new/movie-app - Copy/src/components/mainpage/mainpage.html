@@ -1,0 +1,214 @@
+<div class="mainpage-container">
+  <!-- Blue Header -->
+  <header class="main-header">
+    <div class="header-content">
+      <div class="header-left">
+        <h1 class="header-title">Genres</h1>
+      </div>
+      <div class="header-right">
+        <h1 class="header-title">Movie Database</h1>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <div class="main-content">
+    <!-- Left Sidebar - Genres -->
+    <aside class="genres-sidebar">
+      <nav class="genres-nav">
+        <!-- Loading state for genres -->
+        <div ng-if="$ctrl.genresLoading" class="genres-loading">
+          <p>Loading genres...</p>
+        </div>
+
+        <!-- Genres list -->
+        <ul ng-if="!$ctrl.genresLoading" class="genres-list">
+          <li
+            class="genre-item"
+            ng-click="$ctrl.selectGenre('ALL')"
+            ng-class="{ 'active': $ctrl.selectedGenre === 'ALL' }"
+          >
+            <span class="genre-name">ALL</span>
+          </li>
+          <li
+            class="genre-item"
+            ng-repeat="genre in $ctrl.genres"
+            ng-click="$ctrl.selectGenre(genre.name)"
+            ng-class="{ 'active': $ctrl.selectedGenre === genre.name }"
+          >
+            <span class="genre-name">{{genre.name}}</span>
+          </li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- Right Content Area -->
+    <main class="content-area">
+      <!-- Search Bar -->
+      <div class="search-section">
+        <div layout="row">
+          <md-input-container flex="90">
+            <label>Movie Name</label>
+            <input
+              ng-model="$ctrl.searchQuery"
+              ng-enter="$ctrl.performSearch()"
+            />
+          </md-input-container>
+          <span
+            class="material-symbols-outlined margin"
+            ng-click="$ctrl.performSearch()"
+          >
+            search
+          </span>
+        </div>
+      </div>
+
+      <!-- Genre Selection Display -->
+      <div class="genre-display">
+        <h2 class="genre-selected">Genre Selected - {{$ctrl.selectedGenre}}</h2>
+      </div>
+
+      <!-- Movie Results -->
+      <div class="movie-results">
+        <!-- Loading State -->
+        <div ng-if="$ctrl.loading" class="movies-loading">
+          <div class="spinner"></div>
+          <p>Loading movies...</p>
+        </div>
+
+        <!-- Error State -->
+        <div ng-if="$ctrl.error && !$ctrl.loading" class="error-state">
+          <p class="error-message">{{$ctrl.error}}</p>
+          <button ng-click="$ctrl.clearSearch()" class="retry-button">
+            Try Again
+          </button>
+        </div>
+
+        <!-- No Movies Found -->
+        <div
+          ng-if="!$ctrl.loading && !$ctrl.error && $ctrl.movies.length === 0"
+          class="no-movies"
+        >
+          <p>No movies found</p>
+        </div>
+
+        <!-- Movies Grid -->
+        <div
+          ng-if="!$ctrl.loading && !$ctrl.error && $ctrl.movies.length > 0"
+          class="movies-grid"
+        >
+          <div
+            class="movie-card"
+            ng-repeat="movie in $ctrl.movies"
+            ng-click="$ctrl.viewMovieDetails($event, movie)"
+          >
+            <img
+              ng-src="{{movie.poster}}"
+              alt="{{movie.title}}"
+              class="movie-poster"
+              ng-if="movie.poster !== 'https://via.placeholder.com/200x300/cccccc/666666?text=No+Poster'"
+            />
+            <div
+              class="no-poster"
+              ng-if="movie.poster === 'https://via.placeholder.com/200x300/cccccc/666666?text=No+Poster'"
+            >
+              <span>No Poster</span>
+            </div>
+
+            <!-- Rating Display -->
+            <div class="movie-rating-container">
+              <div class="star-rating">
+                <md-icon
+                  ng-repeat="star in [1,2,3,4,5] track by $index"
+                  ng-class="{'filled-star': star <= (movie.rating || 0), 'empty-star': star > (movie.rating || 0)}"
+                  class="star-icon"
+                >
+                  {{ star <= (movie.rating || 0) ? 'star' : 'star_border' }}
+                </md-icon>
+              </div>
+              <!-- Debug info -->
+              <!-- <div style="font-size: 10px; color: #999; margin-top: 4px">
+                Rating: {{movie.rating || 'No rating'}} (IMDB:
+                {{movie.imdbRating || 'N/A'}})
+              </div> -->
+            </div>
+
+            <div class="movie-info">
+              <!-- <h3 class="movie-title">{{movie.title}}</h3> -->
+              <strong class="movie-year">Year:</strong> {{movie.year}}
+              <!-- <p class="movie-type">{{movie.type}}</p> -->
+              <p
+                class="movie-genre"
+                ng-if="movie.genre && movie.genre !== 'Unknown'"
+              >
+                <strong>Genre:</strong> {{movie.genre}}
+              </p>
+              <p
+                class="movie-director"
+                ng-if="movie.director && movie.director !== 'Unknown'"
+              >
+                <strong>Director:</strong> {{movie.director}}
+              </p>
+              <p
+                class="movie-actors"
+                ng-if="movie.actors && movie.actors !== 'Unknown'"
+              >
+                <strong>Actors:</strong> {{movie.actors}}
+              </p>
+              <p
+                class="movie-plot"
+                ng-if="movie.plot && movie.plot !== 'No plot available.'"
+              >
+                <strong>Plot:</strong> {{$ctrl.truncateText(movie.plot, 15)}}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Load More Section -->
+        <div
+          ng-if="!$ctrl.loading && !$ctrl.error && $ctrl.hasMoreMovies"
+          class="load-more-section"
+        >
+          <div class="load-more-info">
+            <p>Currently showing {{$ctrl.movies.length}} movies</p>
+            <button
+              ng-click="$ctrl.manualLoadMore()"
+              class="load-more-button"
+              ng-disabled="$ctrl.loadingMore"
+            >
+              <span ng-if="!$ctrl.loadingMore">Load More Movies</span>
+              <span ng-if="$ctrl.loadingMore">Loading...</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Debug info -->
+        <!-- <div
+          style="
+            text-align: center;
+            padding: 20px;
+            background: #f0f0f0;
+            margin: 20px;
+          "
+        >
+          <h4>Debug Info:</h4>
+          <p>Has More Movies: {{$ctrl.hasMoreMovies}}</p>
+          <p>Loading: {{$ctrl.loading}}</p>
+          <p>Loading More: {{$ctrl.loadingMore}}</p>
+          <p>Current Page: {{$ctrl.currentPage}}</p>
+          <p>Movies Count: {{$ctrl.movies.length}}</p>
+          <button ng-click="$ctrl.loadMoreMovies()" style="margin: 10px">
+            Manual Load More
+          </button>
+        </div> -->
+
+        <!-- Loading More State -->
+        <div ng-if="$ctrl.loadingMore" class="loading-more-state">
+          <div class="spinner"></div>
+          <p>Loading more movies...</p>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>

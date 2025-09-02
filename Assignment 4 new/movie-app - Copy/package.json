@@ -1,0 +1,27 @@
+{
+  "name": "movie-app",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "http-server src -p 8080 -o",
+    "build:css": "sass src/styles/main.scss src/styles/main.css",
+    "watch:css": "sass --watch src/styles/main.scss src/styles/main.css",
+    "dev": "npm run build:css && npm start"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "@uirouter/angularjs": "^1.1.1",
+    "angular": "^1.8.3",
+    "angular-animate": "^1.8.3",
+    "angular-aria": "^1.8.3",
+    "angular-material": "^1.2.5"
+  },
+  "devDependencies": {
+    "http-server": "^14.1.1",
+    "sass": "^1.91.0"
+  }
+}

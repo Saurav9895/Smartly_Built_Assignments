@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="movieDB">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MovieDB - AngularJS</title>
+    <link rel="stylesheet" href="styles/main.css" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
+    />
+    <link rel="stylesheet" href="angular-material.min.css" />
+    <link
+      href="https://fonts.googleapis.com/icon?family=Material+Icons"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"
+    />
+    <script src="angular.js"></script>
+    <script src="angular-aria.min.js"></script>
+    <script src="angular-animate.min.js"></script>
+    <script src="angular-material.min.js"></script>
+    <script src="angular-ui-router.min.js"></script>
+    <script src="environment.js"></script>
+    <script src="app.module.js"></script>
+  </head>
+  <body layout="row">
+    <ui-view layout="row" flex=""></ui-view>
+  </body>
+  <script src="app.directive.js"></script>
+  <!-- <script src="app.filter.js"></script> -->
+  <script src="components.js"></script>
+  <script src="controller/app.controller.js"></script>
+  <script src="app.service.js"></script>
+  <script src="app.routing.js"></script>
+</html>

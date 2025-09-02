@@ -1,0 +1,43 @@
+<!-- Loading State -->
+<div ng-if="$ctrl.loading" class="loading-state">
+  <div class="spinner"></div>
+  <p>Loading movies...</p>
+</div>
+
+<!-- Error State -->
+<div ng-if="$ctrl.error && !$ctrl.loading" class="error-state">
+  <p class="error-message">{{$ctrl.error}}</p>
+  <button ng-click="$ctrl.clearSearch()" class="retry-button">Try Again</button>
+</div>
+
+<!-- Movie Results -->
+<div class="movie-results" ng-if="!$ctrl.loading && !$ctrl.error">
+  <div ng-if="$ctrl.movies.length === 0" class="no-movies">
+    <p>No movies found</p>
+  </div>
+  <div ng-if="$ctrl.movies.length > 0" class="movies-grid">
+    <div
+      class="movie-card"
+      ng-repeat="movie in $ctrl.movies"
+      ng-click="$ctrl.viewMovieDetails(movie)"
+    >
+      <img
+        ng-src="{{movie.poster}}"
+        alt="{{movie.title}}"
+        class="movie-poster"
+        ng-if="movie.poster !== 'https://via.placeholder.com/200x300/cccccc/666666?text=No+Poster'"
+      />
+      <div
+        class="no-poster"
+        ng-if="movie.poster === 'https://via.placeholder.com/200x300/cccccc/666666?text=No+Poster'"
+      >
+        <span>No Poster</span>
+      </div>
+      <div class="movie-info">
+        <h3 class="movie-title">{{movie.title}}</h3>
+        <p class="movie-year">{{movie.year}}</p>
+        <p class="movie-type">{{movie.type}}</p>
+      </div>
+    </div>
+  </div>
+</div>

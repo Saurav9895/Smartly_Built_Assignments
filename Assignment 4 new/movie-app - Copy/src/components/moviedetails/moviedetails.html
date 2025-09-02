@@ -1,0 +1,47 @@
+<div class="moviedetails" ng-if="$ctrl.movie">
+  <div class="movie-header">
+    <button class="back-button" ng-click="$ctrl.goBack()">
+      ← Back to Movies
+    </button>
+    <h1>{{ $ctrl.movie.title }}</h1>
+  </div>
+
+  <div class="movie-content">
+    <div class="movie-poster-large">
+      <img
+        ng-src="{{ $ctrl.movie.poster }}"
+        alt="{{ $ctrl.movie.title }}"
+        class="large-poster"
+      />
+    </div>
+
+    <div class="movie-info-detailed">
+      <div class="movie-meta">
+        <span class="year">{{ $ctrl.movie.year }}</span>
+        <span class="genre">{{ $ctrl.movie.genre }}</span>
+        <span class="rating">⭐ {{ $ctrl.movie.rating }}/10</span>
+      </div>
+
+      <div class="movie-description">
+        <h3>Synopsis</h3>
+        <p>{{ $ctrl.movie.description || 'No description available.' }}</p>
+      </div>
+
+      <div class="movie-cast" ng-if="$ctrl.movie.cast">
+        <h3>Cast</h3>
+        <ul class="cast-list">
+          <li ng-repeat="actor in $ctrl.movie.cast">{{ actor }}</li>
+        </ul>
+      </div>
+
+      <div class="movie-actions">
+        <button class="watch-trailer-btn" ng-click="$ctrl.watchTrailer()">
+          Watch Trailer
+        </button>
+        <button class="add-favorites-btn" ng-click="$ctrl.addToFavorites()">
+          Add to Favorites
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

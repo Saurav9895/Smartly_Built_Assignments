@@ -1,0 +1,45 @@
+<md-dialog flex-xs="" class="custom-dialog">
+  <form name="movieCard">
+    <md-toolbar layout="row" flex="" class="popup">
+      <h3 flex="95" style="text-align: center">{{ editingMovie.title }}</h3>
+      <md-button ng-click="closeDialog()" ng-disabled="movieCard.$invalid"
+        >&#10006;</md-button
+      >
+    </md-toolbar>
+    <md-dialog-content layout="column" layout-margin>
+      <img class="dialog-image" ng-src="{{editingMovie.poster}}" />
+      <div class="star-rating">
+        <md-icon
+          ng-repeat="star in [1,2,3,4,5] track by $index"
+          ng-class="{'filled-star': star <= (editingMovie.rating || 0), 'empty-star': star > (editingMovie.rating || 0)}"
+          class="star-icon clickable-star"
+          ng-click="updateRating(star)"
+        >
+          {{ star <= (editingMovie.rating || 0) ? 'star' : 'star_border' }}
+        </md-icon>
+      </div>
+      <md-input-container flex="30">
+        <label>Year</label>
+        <input ng-model="editingMovie.year" required />
+      </md-input-container>
+      <md-input-container flex="30">
+        <label>Genre</label>
+        <input ng-model="editingMovie.genre" required />
+      </md-input-container>
+      <md-input-container flex="30">
+        <label>Director</label>
+        <input ng-model="editingMovie.director" required />
+      </md-input-container>
+      <md-input-container flex="30" required>
+        <label>Actors</label>
+        <input ng-model="editingMovie.actors" required />
+      </md-input-container>
+    </md-dialog-content>
+    <md-dialog-actions>
+      <md-button ng-click="reset()">Reset</md-button>
+      <md-button ng-click="saveMovie()" ng-disabled="movieCard.$invalid"
+        >Save</md-button
+      >
+    </md-dialog-actions>
+  </form>
+</md-dialog>
